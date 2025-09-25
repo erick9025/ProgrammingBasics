@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProgrammingBasics
+namespace ProgrammingBasics.Financial
 {
     public class BanamexDebitCard : DebitCard //INHERITANCE
     {
@@ -20,7 +20,7 @@ namespace ProgrammingBasics
             }
 
             base.Withdraw(amount);
-            Console.WriteLine($"Después de retirar {amount}, el nuevo balance is: {this.Balance.ToString("C").Replace("$", "")} MXN");
+            Console.WriteLine($"Después de retirar {amount}, el nuevo balance is: {Balance.ToString("C").Replace("$", "")} MXN");
         }
 
         public override void Deposit(double amount)
@@ -31,7 +31,7 @@ namespace ProgrammingBasics
             }
 
             base.Deposit(amount);
-            Console.WriteLine($"Después de depositar {amount}, el nuevo balance is: {this.Balance.ToString("C").Replace("$", "")} MXN");
+            Console.WriteLine($"Después de depositar {amount}, el nuevo balance is: {Balance.ToString("C").Replace("$", "")} MXN");
         }
     }
 }

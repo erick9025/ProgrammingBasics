@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProgrammingBasics
+namespace ProgrammingBasics.Financial
 {
-    public class CitibankDebitCard : DebitCard //INHERITANCE
+    public class CitibankDebitCard : DebitCard //INHERITANCE, inherit all attributes and behaviors from parent
     {
+        // Additionally we can delare new attributes/properties
         public DateTime Expiration;
         public string FirstName;
         public string LastName;
@@ -20,7 +21,7 @@ namespace ProgrammingBasics
             }
 
             base.Withdraw(amount);
-            Console.WriteLine($"After withdrawing {amount}, the new balance is: {this.Balance.ToString("C")}");
+            Console.WriteLine($"After withdrawing {amount}, the new balance is: {Balance.ToString("C")}");
         }
 
         public override void Deposit(double amount)
@@ -31,7 +32,7 @@ namespace ProgrammingBasics
             }
 
             base.Deposit(amount);
-            Console.WriteLine($"After depositing {amount}, the new balance is: {this.Balance.ToString("C")}");
+            Console.WriteLine($"After depositing {amount}, the new balance is: {Balance.ToString("C")}");
         }
     }
 }

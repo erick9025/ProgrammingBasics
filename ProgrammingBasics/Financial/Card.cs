@@ -1,4 +1,4 @@
-﻿namespace ProgrammingBasics
+﻿namespace ProgrammingBasics.Financial
 {
     public abstract class Card //ABSTRACTION (cannot create an object directly, serves only as a blueprint)
     {

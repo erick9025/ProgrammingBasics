@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProgrammingBasics
+namespace ProgrammingBasics.Financial
 {
     public class DebitCard : Card //INHERITANCE
     {
@@ -17,7 +17,7 @@ namespace ProgrammingBasics
 
         public override void Deposit(double amount)
         {
-            this.Balance = this.Balance + amount;
+            Balance = Balance + amount;
         }
     }
 }
