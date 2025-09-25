@@ -57,7 +57,7 @@ namespace TestBasics
             animal2.Move();
             animal3.Move();
 
-            // Make the 3 animals make their sound (EACH ONE WILL HAVE A DIFFERENT ONE)
+            // Attempt to make each animal do a Cat specific behavior, will give errors, unless you change declaration on lines 41-43 (only possible for 2nd)
             //animal1.FightOnTheRoofs();
             //animal2.FightOnTheRoofs();
             //animal3.FightOnTheRoofs();

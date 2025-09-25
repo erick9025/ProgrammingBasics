@@ -10,7 +10,7 @@ namespace ProgrammingBasics.Animals
     {
         public void MakeSound()
         {
-            Console.WriteLine("Meow");
+            Console.WriteLine("Meow!");
         }
 
         public void Move()
