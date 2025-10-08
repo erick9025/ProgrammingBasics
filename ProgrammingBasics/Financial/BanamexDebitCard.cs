@@ -33,6 +33,34 @@ namespace ProgrammingBasics.Financial
             base.Deposit(amount);
             Console.WriteLine($"Después de depositar {amount}, el nuevo balance is: {Balance.ToString("C").Replace("$", "")} MXN");
         }
+
+        public void PrintCardDetails()
+        {
+            TimeSpan timeDifference = this.Expiration - DateTime.Today;
+            int daysToExpire = timeDifference.Days;
+
+            Console.WriteLine("******* INFORMACIÓN DE LA TARJETA *******");
+            Console.WriteLine("... Saldo: " + Balance);
+            Console.WriteLine("... Nombre: " + FirstName);
+            Console.WriteLine("... Apellido: " + LastName);
+            Console.WriteLine("... Fecha de expiración: " + Expiration.ToString("yyyy/MM/dd"));
+
+            if(daysToExpire <= 0)
+            {
+                Console.WriteLine("Tu tarjeta está EXPIRADA. Llama al 1-800-5500-1234 para solicitar un plástico nuevo.");
+            }
+            else if (daysToExpire <= 60)
+            {
+                Console.WriteLine("Tu tarjeta expirará pronto.");
+            }
+            else
+            {
+                Console.WriteLine("Que tengas buen día!");
+            }
+
+            Console.WriteLine("*****************************************");
+            Console.WriteLine("");
+        }
     }
 }
 

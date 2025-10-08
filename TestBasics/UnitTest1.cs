@@ -1,4 +1,5 @@
 using ProgrammingBasics.Animals;
+using ProgrammingBasics.Employee;
 using ProgrammingBasics.Financial;
 
 namespace TestBasics
@@ -61,7 +62,59 @@ namespace TestBasics
             //animal1.FightOnTheRoofs();
             //animal2.FightOnTheRoofs();
             //animal3.FightOnTheRoofs();
+        }
 
+        [Test, Category("Financial")]
+        public void Test_Banamex_IfElse()
+        {
+            BanamexDebitCard bnmx1 = new BanamexDebitCard
+            {
+                FirstName = "Erick",
+                LastName = "Jiménez",
+                Expiration = new DateTime(2028, 06, 25),
+                //Balance = 99524.99 //Encapsulation prevents me from doing this
+            };
+            bnmx1.Deposit(99524.99);
+
+            BanamexDebitCard bnmx2 = new BanamexDebitCard();
+            bnmx2.FirstName = "Jane";
+            bnmx2.LastName = "Doe";
+            bnmx2.Expiration = new DateTime(2025, 06, 25);
+
+            BanamexDebitCard bnmx3 = new BanamexDebitCard();
+            bnmx3.FirstName = "Natalia";
+            bnmx3.LastName = "Rodríguez";
+            bnmx3.Expiration = DateTime.Today.AddDays(40);
+
+            bnmx1.PrintCardDetails();
+            bnmx2.PrintCardDetails();
+            bnmx3.PrintCardDetails();
+
+        }
+
+        [Test, Category("Company")]
+        public void Test_Employees()
+        {
+            BanamexDebitCard bnmx1 = new BanamexDebitCard
+            {
+                FirstName = "Erick",
+                LastName = "Jiménez",
+                Expiration = new DateTime(2028, 06, 25),
+            };
+
+            Employee e1 = new Employee("Erick", "Jiménez", new DateTime(2017, 11, 19)); //November
+            Employee e2 = new Employee("Luis", "Osuna", new DateTime(2016, 2, 10)); //February
+            Employee e3 = new Employee("Stepfanie", "García", new DateTime(2015, 6, 30)); //June
+            
+            e1.PrintHiringDetails();
+            e2.PrintHiringDetails();
+            e3.PrintHiringDetails();
+
+            Console.WriteLine();
+
+            // Assign EMPLOYE 1 with the debit card created
+            e1.PayrollCard = bnmx1;
+            e1.PayrollCard.PrintCardDetails();
         }
     }
 }
